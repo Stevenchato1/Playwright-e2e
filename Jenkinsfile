@@ -1,5 +1,6 @@
 // Jenkinsfile: Playwright E2E project for Demoblaze. Stages: Setup, E2E Playwright.
-// Agent requirements: Python 3.10+ with venv, internet access, and OS dependencies for Chromium (installed by playwright install --with-deps).
+// Agent requirements: Python 3.10+ with venv, internet access, and the OS libraries for Chromium
+// installed once as root (playwright install-deps chromium); the pipeline runs as a non-root user.
 // Jenkins credential required: 'demoblaze-test-account' (Username with password).
 
 pipeline {
@@ -26,7 +27,9 @@ pipeline {
                     . ${VENV}/bin/activate
                     pip install --upgrade pip
                     pip install -r requirements.txt
-                    playwright install --with-deps chromium
+                    # Downloads only the browser (no root needed). The OS libraries Chromium needs
+                    # are installed once on the agent as root: see README, "CI con Jenkins".
+                    playwright install chromium
                 '''
             }
         }

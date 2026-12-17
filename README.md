@@ -35,7 +35,11 @@ playwright-e2e/
 4. `behave` (o `behave --tags=categorias` / `behave --tags=carrito`).
 
 ## CI con Jenkins
-1. Agente Linux con Python 3.10+ (`python3-venv`), internet, y permisos para `playwright install --with-deps` (root o dependencias ya instaladas).
+1. Agente Linux con Python 3.10+ (`python3-venv`) e internet. El pipeline corre como el usuario `jenkins` (sin root), así que las librerías del sistema que necesita Chromium se instalan **una sola vez** como root. Con Jenkins en Docker, después de una primera ejecución (que crea el `.venv`):
+   ```bash
+   docker exec -u root <contenedor_jenkins> /var/jenkins_home/workspace/playwright-e2e/.venv/bin/playwright install-deps chromium
+   ```
+   Hay que repetirlo si se recrea el contenedor (no al reiniciarlo). El navegador lo descarga el propio pipeline con `playwright install chromium`.
 2. Plugins: Pipeline, Git, JUnit, Credentials Binding.
 3. Credencial tipo *Username with password*, ID `demoblaze-test-account` (*Manage Jenkins → Credentials*). El Jenkinsfile la inyecta con `withCredentials` como `DEMOBLAZE_USER` / `DEMOBLAZE_PASSWORD` y Jenkins enmascara la contraseña en el log; no se usa `.env`.
 4. Repositorio:
