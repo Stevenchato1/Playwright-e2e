@@ -3,16 +3,32 @@ Feature: Eliminar producto del carrito (Playwright) # features/playwright_carrit
 
   Scenario: Eliminar un producto previamente agregado al carrito   # features/playwright_carrito.feature:4
     Given el usuario ha iniciado sesión                            # features/steps/common_steps.py:22
-    And tiene el producto "Samsung galaxy s6" en el carrito        # features/steps/common_steps.py:58
-    When elimina el producto "Samsung galaxy s6" del carrito       # features/steps/common_steps.py:69
-    Then el carrito ya no contiene el producto "Samsung galaxy s6" # features/steps/common_steps.py:75
+      Traceback (most recent call last):
+        File "C:\Users\Lenovo\Documents\MasterQA\Automatización\playwright-e2e\playwright-e2e\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^
+        File "C:\Users\Lenovo\Documents\MasterQA\Automatización\playwright-e2e\playwright-e2e\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "features\steps\common_steps.py", line 24, in step_logged_in
+          user, password = require_credentials()
+                           ~~~~~~~~~~~~~~~~~~~^^
+        File "C:\Users\Lenovo\Documents\MasterQA\Automatización\playwright-e2e\playwright-e2e\config.py", line 37, in require_credentials
+          raise RuntimeError(
+          ...<3 lines>...
+          )
+      RuntimeError: Missing DEMOBLAZE_USER / DEMOBLAZE_PASSWORD. Locally: copy .env.example to .env and fill it in (or export the variables). In Jenkins: bind them from the 'demoblaze-test-account' credential.
+
+    And tiene el producto "Samsung galaxy s6" en el carrito        # None
+    When elimina el producto "Samsung galaxy s6" del carrito       # None
+    Then el carrito ya no contiene el producto "Samsung galaxy s6" # None
 
 @playwright @categorias
 Feature: Navegación por categorías (Playwright) # features/playwright_categorias.feature:2
 
   @smoke
   Scenario: Filtrar productos por la categoría Laptops   # features/playwright_categorias.feature:5
-    Given el usuario se encuentra en la página principal # features/steps/common_steps.py:17
-    When selecciona la categoría "Laptops"               # features/steps/common_steps.py:42
-    Then el listado muestra al menos un producto         # features/steps/common_steps.py:47
+    Given el usuario se encuentra en la página principal # None
+    When selecciona la categoría "Laptops"               # None
+    Then el listado muestra al menos un producto         # None
 

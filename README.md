@@ -25,16 +25,19 @@ playwright-e2e/
    pip install -r requirements.txt
    playwright install chromium
    ```
-3. Variables (cuenta de prueba creada previamente en Demoblaze):
-   ```powershell
-   $env:DEMOBLAZE_USER="usuario_test"; $env:DEMOBLAZE_PASSWORD="password_test"; $env:HEADLESS="false"
-   ```
+3. Credenciales (cuenta de prueba creada previamente en Demoblaze). Nunca van en el código:
+   - Opción A (recomendada): copia `.env.example` a `.env` y rellena `DEMOBLAZE_USER` y `DEMOBLAZE_PASSWORD`. `.env` está en `.gitignore` y no se sube al repositorio.
+   - Opción B: variables de entorno en la misma terminal donde ejecutas `behave`:
+     ```powershell
+     $env:DEMOBLAZE_USER="usuario_test"; $env:DEMOBLAZE_PASSWORD="password_test"; $env:HEADLESS="false"
+     ```
+   Si existen ambas, la variable de entorno tiene prioridad sobre `.env`.
 4. `behave` (o `behave --tags=categorias` / `behave --tags=carrito`).
 
 ## CI con Jenkins
 1. Agente Linux con Python 3.10+ (`python3-venv`), internet, y permisos para `playwright install --with-deps` (root o dependencias ya instaladas).
 2. Plugins: Pipeline, Git, JUnit, Credentials Binding.
-3. Credencial tipo *Username with password*, ID `demoblaze-test-account`.
+3. Credencial tipo *Username with password*, ID `demoblaze-test-account` (*Manage Jenkins → Credentials*). El Jenkinsfile la inyecta con `withCredentials` como `DEMOBLAZE_USER` / `DEMOBLAZE_PASSWORD` y Jenkins enmascara la contraseña en el log; no se usa `.env`.
 4. Repositorio:
    ```bash
    git init && git add . && git commit -m "feat: Playwright E2E Demoblaze"
