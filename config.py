@@ -9,8 +9,8 @@ HEADLESS = os.getenv("HEADLESS", "true").lower() == "true"
 TIMEOUT_SECONDS = int(os.getenv("TIMEOUT_SECONDS", "10"))
 SCREENSHOT_DIR = Path(os.getenv("SCREENSHOT_DIR", ROOT_DIR / "reports" / "screenshots"))
 
-DEMO_USER = os.getenv("DEMOBLAZE_USER", "")
-DEMO_PASSWORD = os.getenv("DEMOBLAZE_PASSWORD", "")
+DEMO_USER = os.getenv("DEMOBLAZE_USER", "StevenHuasupoma")
+DEMO_PASSWORD = os.getenv("DEMOBLAZE_PASSWORD", "TEST001")
 
 
 def require_credentials() -> tuple[str, str]:
